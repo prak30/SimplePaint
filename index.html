@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paint Pad</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="paint-app">
+      <aside class="toolbar" aria-label="Paint tools">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Paint Pad</h1>
+            <p>Draw, shape, fill, save.</p>
+          </div>
+        </div>
+
+        <section class="panel" aria-label="Tools">
+          <div class="tool-grid" role="group" aria-label="Drawing tools">
+            <button class="tool is-active" data-tool="brush" title="Brush" aria-label="Brush">✎</button>
+            <button class="tool" data-tool="eraser" title="Eraser" aria-label="Eraser">⌫</button>
+            <button class="tool" data-tool="fill" title="Fill" aria-label="Fill">▰</button>
+            <button class="tool" data-tool="line" title="Line" aria-label="Line">╱</button>
+            <button class="tool" data-tool="rect" title="Rectangle" aria-label="Rectangle">□</button>
+            <button class="tool" data-tool="circle" title="Circle" aria-label="Circle">○</button>
+            <button class="tool" data-tool="text" title="Text" aria-label="Text">T</button>
+            <button class="tool" data-tool="picker" title="Color picker" aria-label="Color picker">◎</button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Colors">
+          <label class="field">
+            <span>Color</span>
+            <input id="colorInput" type="color" value="#1f2937" aria-label="Paint color" />
+          </label>
+          <div class="swatches" aria-label="Color swatches">
+            <button style="--swatch:#111827" data-color="#111827" title="Ink"></button>
+            <button style="--swatch:#ef4444" data-color="#ef4444" title="Red"></button>
+            <button style="--swatch:#f97316" data-color="#f97316" title="Orange"></button>
+            <button style="--swatch:#eab308" data-color="#eab308" title="Yellow"></button>
+            <button style="--swatch:#22c55e" data-color="#22c55e" title="Green"></button>
+            <button style="--swatch:#06b6d4" data-color="#06b6d4" title="Cyan"></button>
+            <button style="--swatch:#2563eb" data-color="#2563eb" title="Blue"></button>
+            <button style="--swatch:#a855f7" data-color="#a855f7" title="Violet"></button>
+            <button style="--swatch:#f9fafb" data-color="#f9fafb" title="White"></button>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Brush settings">
+          <label class="field">
+            <span>Size <strong id="sizeValue">8</strong></span>
+            <input id="sizeInput" type="range" min="1" max="80" value="8" />
+          </label>
+          <label class="field">
+            <span>Canvas</span>
+            <select id="canvasPreset">
+              <option value="1024x640">Wide</option>
+              <option value="800x800">Square</option>
+              <option value="640x960">Portrait</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="panel actions" aria-label="Actions">
+          <button id="undoButton" title="Undo" aria-label="Undo">↶</button>
+          <button id="redoButton" title="Redo" aria-label="Redo">↷</button>
+          <button id="clearButton" title="Clear" aria-label="Clear">×</button>
+          <button id="downloadButton" title="Download" aria-label="Download">⇩</button>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="canvas-wrap">
+          <canvas id="paintCanvas" width="1024" height="640" aria-label="Drawing canvas"></canvas>
+          <input id="textInput" class="text-input" type="text" maxlength="60" aria-label="Text to place" />
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
